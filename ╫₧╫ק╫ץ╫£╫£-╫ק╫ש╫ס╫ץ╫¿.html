@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>מחולל קובץ חיבור – המטבח של חני – למפתח בלבד</title>
+<style>
+  :root{--ink:#1e2547;--soft:#5b627e;--line:#e3ddcf;--bg:#eef6f9;--sun:#c2410c;--ok:#1e7a5c;--bad:#b42318}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",Heebo,Rubik,Arial,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  header .ic{width:52px;height:52px;border-radius:16px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}
+  h1{font-size:26px;margin:0}
+  .sub{color:var(--soft);margin:0 0 20px}
+  .tag{display:inline-block;background:#fde8e5;color:var(--bad);font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;margin-inline-start:6px;vertical-align:middle}
+  .card{background:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(30,37,71,.35);margin-bottom:16px}
+  .card h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .card .hint{color:var(--soft);font-size:14px;margin:0 0 14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
+  label{display:grid;gap:4px;font-size:14px;font-weight:600}
+  label small{font-weight:400;color:var(--soft);font-size:12.5px}
+  input{font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:inherit;width:100%}
+  input:focus{outline:none;border-color:var(--sun);box-shadow:0 0 0 3px rgba(244,167,44,.2)}
+  input[dir=ltr]{text-align:left}
+  .full{grid-column:1/-1}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:11px 18px;cursor:pointer;background:#eee9de;color:var(--ink)}
+  button:hover{filter:brightness(.97)}
+  button.pri{background:var(--ink);color:#fff}
+  button.sun{background:var(--sun);color:#fff}
+  button.sm{padding:7px 12px;font-size:13.5px}
+  button:disabled{opacity:.5;cursor:default}
+  .st{margin-top:12px;border-radius:12px;padding:10px 14px;font-size:14.5px;display:none}
+  .st.show{display:block}.st.ok{background:#e3f4ee;color:var(--ok)}.st.bad{background:#fde8e5;color:var(--bad)}.st.wait{background:#fff6e0;color:#8a5600}
+  .eye{position:relative}.eye input{padding-left:44px}.eye button{position:absolute;left:6px;top:50%;transform:translateY(-50%);padding:4px 8px;font-size:13px;background:transparent}
+  .note{background:#fff8e6;border:1px solid #f0c36d;border-radius:14px;padding:12px 16px;font-size:14px}
+  .note ol{margin:6px 0 0;padding-inline-start:20px}
+  .strength{height:6px;border-radius:3px;background:#eee;margin-top:6px;overflow:hidden}.strength i{display:block;height:100%;width:0;background:var(--bad);transition:.2s}
+  footer{color:var(--soft);font-size:13px;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="ic">🔐</div><div><h1>מחולל קובץ חיבור – המטבח של חני <span class="tag">למפתח בלבד</span></h1></div></header>
+  <p class="sub">ממלאים את הפרטים הטכניים של האתר, בוחרים סיסמה, ומורידים קובץ מוצפן ללקוח. הלקוח טוען אותו בניהול, והכול מתחבר. הקובץ הזה לא עולה לגיטהאב – הוא נשאר אצלך.</p>
+
+  <div class="card">
+    <h2>📂 עריכת קובץ קיים <small style="font-weight:400;color:var(--soft);font-size:13px">(לא חובה)</small></h2>
+    <p class="hint">למשל כדי לחדש טוקן ללקוח קיים: פותחים את הקובץ הקודם, משנים את מה שצריך ויוצרים קובץ חדש.</p>
+    <div class="row" style="margin-top:0"><input type="file" id="oldF" accept=".bkconf,.json" style="display:none"><button id="oldB">בחירת קובץ .bkconf</button><input type="password" id="oldP" placeholder="הסיסמה של הקובץ" style="max-width:220px"><button id="oldGo" class="sm">פתיחה</button></div>
+    <div class="st" id="oldSt"></div>
+  </div>
+
+  <div class="card">
+    <h2>🏷️ שם לזיהוי</h2>
+    <p class="hint">יופיע ללקוח בהגדרות ("קובץ הגדרות: …") ובשם הקובץ.</p>
+    <label>שם האתר / הלקוח<input id="label" placeholder="למשל: המטבח של חני"></label>
+    <label style="margin-top:12px">כתובת הניהול <small>הקישור והקובץ יפתחו אותה ישר עם החיבורים</small><input id="admin" dir="ltr" placeholder="https://USER.github.io/chani-recipes/manage-c4h1k7a2.html</label>
+  </div>
+
+  <div class="card">
+    <h2>🐙 גיטהאב</h2>
+    <p class="hint">כדי שכפתור "פרסום לאתר" בניהול יעבוד.</p>
+    <div class="grid">
+      <label>שם המשתמש בגיטהאב<input id="o" dir="ltr" placeholder="my-user"></label>
+      <label>שם המאגר (repo)<input id="r" dir="ltr" placeholder="chani-recipes"></label>
+      <label>ענף<input id="b" dir="ltr" value="main"></label>
+      <label>שם הקובץ<input id="p" dir="ltr" value="index.html"></label>
+      <label class="full">טוקן <small>Fine-grained · רק המאגר הזה · Contents: Read and write</small><span class="eye"><input id="t" dir="ltr" type="password" autocomplete="off" placeholder="github_pat_…"><button type="button" data-eye="t">👁</button></span></label>
+      <label>תוקף הטוקן <small>כפי שבחרת בגיטהאב. הלקוח יקבל אזהרה שבועיים לפני.</small><input id="exp" type="date"></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔎 בדיקה</h2>
+    <input id="api" type="hidden"><input id="key" type="hidden">
+    <div class="row"><button id="test">🔎 בדיקת חיבור לגיטהאב</button></div>
+    <div class="st" id="testSt"></div>
+  </div>
+
+  <div class="card">
+    <h2>🔑 סיסמה לקובץ</h2>
+    <p class="hint">הלקוח יקליד אותה כשהוא טוען את הקובץ. שולחים את הקובץ בהודעה אחת, ואת הסיסמה אומרים בטלפון.</p>
+    <div class="grid">
+      <label>סיסמה <small>לפחות 8 תווים</small><input id="pw" type="password" autocomplete="new-password"><span class="strength"><i id="pwS"></i></span></label>
+      <label>שוב, לאימות<input id="pw2" type="password" autocomplete="new-password"></label>
+    </div>
+    <div class="row"><button id="mk" class="sun">🔐 יצירת קישור וקובץ פתיחה</button></div>
+    <div class="st" id="mkSt"></div>
+    <div id="out" style="display:none;margin-top:14px">
+      <div class="row" style="margin-top:0"><button id="cpL" class="pri">🔗 העתקת הקישור</button><button id="dlH">⬇️ קובץ פתיחה (לחיצה כפולה)</button><button id="dlC" class="sm">⬇️ קובץ ‎.bkconf‎ (הדרך הישנה)</button></div>
+      <input id="lnk" dir="ltr" readonly style="margin-top:10px;font-size:12px">
+    </div>
+  </div>
+
+  <div class="note"><b>מה לשלוח ללקוח:</b>
+    <ol><li><b>את הקישור</b> (וואטסאפ / מייל) – עובד גם בטלפון. או את <b>קובץ הפתיחה</b>: לחיצה כפולה פותחת את הניהול בדפדפן.</li><li>את הסיסמה – בשיחת טלפון, לא באותה הודעה.</li><li>בכניסה הראשונה הוא יבחר סיסמת ניהול, ומיד אחר כך יקליד את הסיסמה שלך – והכול מחובר.</li></ol>
+    <p style="margin:8px 0 0">הנתונים בקישור מוצפנים, ועוברים אחרי הסימן <code>#</code> – הם לא נשלחים לשום שרת, והניהול מוחק אותם מהכתובת מיד.</p>
+    <p style="margin:8px 0 0">כתובת הניהול של המטבח (לדוגמה): <code dir="ltr">https://USER.github.io/chani-recipes/manage-c4h1k7a2.html</code>. לראות בה את השדות הטכניים: מוסיפים בסוף <code dir="ltr">#dev</code>.</p>
+  </div>
+  <footer>הכול מוצפן כאן בדפדפן (AES-256-GCM, PBKDF2 310,000 סבבים). שום דבר לא נשלח לשום מקום, חוץ מבדיקת החיבור.</footer>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const F=['label','admin','o','r','b','p','t','exp','api','key'];
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const IT=310000;
+function st(el,cls,msg){el.className='st show '+cls;el.textContent=msg}
+async function kdf(pass,salt,usage){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:IT,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,[usage])}
+function vals(){const v={};F.forEach(k=>v[k]=$(k).value.trim());return v}
+
+document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.eye);i.type=i.type==='password'?'text':'password'});
+$('pw').oninput=()=>{const v=$('pw').value,s=Math.min(100,v.length*7+(/\d/.test(v)?10:0)+(/[^\w\s]/.test(v)?10:0)+(/\s/.test(v)?10:0)),i=$('pwS');i.style.width=s+'%';i.style.background=s<50?'#b42318':s<80?'#f4a72c':'#1e7a5c'};
+
+$('test').onclick=async()=>{const v=vals(),el=$('testSt');st(el,'wait','בודק…');const out=[];let bad=false;
+ if(!v.o||!v.r||!v.t){out.push('✗ גיטהאב: חסרים פרטים');bad=true}
+ else try{const r=await fetch('https://api.github.com/repos/'+encodeURIComponent(v.o)+'/'+encodeURIComponent(v.r),{headers:{Authorization:'Bearer '+v.t}});const j=await r.json();
+  if(!r.ok){out.push('✗ גיטהאב: '+(r.status===401?'הטוקן לא תקין':r.status===404?'המאגר לא נמצא (או שלטוקן אין גישה אליו)':'שגיאה '+r.status));bad=true}
+  else if(!(j.permissions&&j.permissions.push)){out.push('✗ גיטהאב: לטוקן אין הרשאת כתיבה (Contents: Read and write)');bad=true}
+  else{out.push('✓ גיטהאב: מחובר עם הרשאת כתיבה');const e=r.headers.get('github-authentication-token-expiration');if(e){const d=e.slice(0,10);if(!$('exp').value)$('exp').value=d;out.push('  (תוקף הטוקן לפי גיטהאב: '+d.split('-').reverse().join('.')+')')}}}
+ catch(e){out.push('✗ גיטהאב: אין תקשורת');bad=true}
+ st(el,bad?'bad':'ok',out.join('\n'));el.style.whiteSpace='pre-line'};
+
+$('mk').onclick=async()=>{const v=vals(),el=$('mkSt'),pw=$('pw').value;
+ const miss=[['o','שם המשתמש בגיטהאב'],['r','שם המאגר'],['t','טוקן']].filter(([k])=>!v[k]).map(x=>x[1]);
+ if(miss.length)return st(el,'bad','חסר: '+miss.join(', '));
+ if(pw.length<8)return st(el,'bad','הסיסמה צריכה להיות לפחות 8 תווים');
+ if(pw!==$('pw2').value)return st(el,'bad','הסיסמאות לא תואמות');
+ st(el,'wait','מצפין…');$('mk').disabled=true;
+ try{const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await kdf(pw,salt,'encrypt');
+  const P={...v,made:new Date().toISOString().slice(0,10)};
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(P)));
+  const file=JSON.stringify({bkconf:1,label:v.label||v.r,it:IT,salt:b64(salt),iv:b64(iv),ct:b64(ct)});
+  const nm=(v.label||v.r).replace(/[\\/:*?"<>|]+/g,'').trim();
+  const bu=b64(new TextEncoder().encode(file)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const ad=v.admin.replace(/#.*$/,'');OUT={file,nm,link:ad?ad+'#bk='+bu:''};
+  $('out').style.display='block';$('lnk').value=OUT.link||'(כדי לקבל קישור וקובץ פתיחה – ממלאים את כתובת הניהול למעלה)';$('cpL').disabled=$('dlH').disabled=!OUT.link;
+  st(el,'ok',OUT.link?'✓ מוכן. שולחים ללקוח את הקישור (או את קובץ הפתיחה), ואת הסיסמה אומרים לו בטלפון.':'✓ נוצר. בלי כתובת ניהול אפשר להוריד רק קובץ ‎.bkconf‎.')}
+ catch(e){st(el,'bad','שגיאה בהצפנה: '+e.message)}finally{$('mk').disabled=false}};
+
+let OUT=null;
+const dl=(name,txt,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.append(a);a.click();a.remove()};
+$('cpL').onclick=()=>{if(!OUT||!OUT.link)return;navigator.clipboard.writeText(OUT.link).then(()=>{$('cpL').textContent='✓ הועתק'},()=>{$('lnk').select();document.execCommand('copy');$('cpL').textContent='✓ הועתק'});setTimeout(()=>$('cpL').textContent='🔗 העתקת הקישור',2000)};
+$('dlC').onclick=()=>{if(OUT)dl('חיבור-'+OUT.nm+'.bkconf',OUT.file,'application/json')};
+$('dlH').onclick=()=>{if(!OUT||!OUT.link)return;const L=JSON.stringify(OUT.link).replace(/</g,'\\u003c'),t=OUT.nm.replace(/[<&>"]/g,'');
+ dl('פתיחת-ניהול-'+OUT.nm+'.html','<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>פתיחת הניהול – '+t+'</title><style>body{font:18px system-ui,Arial,sans-serif;background:#eef6f9;color:#1e2547;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center}a{display:inline-block;margin-top:14px;background:#e41b3b;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none}</style></head><body><div><div style="font-size:44px">🔐</div><p>פותח את הניהול של '+t+'…</p><a id="go" href="#">אם לא נפתח – לחצו כאן</a></div><script>var L='+L+';document.getElementById("go").href=L;location.replace(L);<\/script></body></html>','text/html')};
+let oldTxt='';
+$('oldB').onclick=()=>$('oldF').click();
+$('oldF').onchange=async()=>{const f=$('oldF').files[0];if(!f)return;oldTxt=await f.text();$('oldB').textContent='📄 '+f.name;$('oldP').focus()};
+const openOld=async()=>{const el=$('oldSt');if(!oldTxt)return st(el,'bad','בוחרים קודם קובץ');
+ try{const j=JSON.parse(oldTxt);if(j.bkconf!==1)throw 0;const k=await kdf($('oldP').value,b64d(j.salt),'decrypt');let pt;
+  try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(j.iv)},k,b64d(j.ct))}catch{return st(el,'bad','הסיסמה לא נכונה')}
+  const P=JSON.parse(new TextDecoder().decode(pt));F.forEach(f=>{if(P[f]!=null)$(f).value=P[f]});st(el,'ok','✓ הקובץ נפתח והפרטים מולאו. משנים מה שצריך ויוצרים קובץ חדש למטה.')}
+ catch{st(el,'bad','זה לא קובץ הגדרות תקין')}};
+$('oldGo').onclick=openOld;$('oldP').onkeydown=e=>{if(e.key==='Enter')openOld()};
+})();
+</script>
+</body>
+</html>

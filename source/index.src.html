@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>המטבח של חני</title>
+<meta name="description" content="">
+<meta property="og:type" content="website">
+<meta property="og:title" content="">
+<meta property="og:description" content="">
+<meta name="theme-color" content="#c2410c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Suez+One&display=swap">
+<style>%%CSS%%</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#" aria-label="לדף הבית"><img id="logoImg" alt="" hidden><span id="logoTxt"></span></a>
+    <form class="tsearch" role="search" id="tsForm"><input type="search" id="tsIn" placeholder="חיפוש מתכון, מצרך…" aria-label="חיפוש מתכון"><button type="submit" aria-label="חיפוש">🔍</button></form>
+    <nav class="tnav" aria-label="תפריט">
+      <a href="#all">כל המתכונים</a>
+      <a href="#fav" class="ico" title="המועדפים שלי">❤️<span class="cnt" id="favCnt" hidden></span><span class="sr">מועדפים</span></a>
+      <a href="#list" class="ico" title="רשימת קניות">🛒<span class="cnt" id="listCnt" hidden></span><span class="sr">רשימת קניות</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand" id="footBrand"></div>
+    <p id="footTxt"></p>
+    <p class="foot-links"><a href="#all">כל המתכונים</a> · <a href="#a11y">הצהרת נגישות</a> · <button type="button" class="linkbtn" id="appBtn" hidden>📲 התקנת האפליקציה</button></p>
+  </div>
+</footer>
+<div class="timers" id="timers" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="mdl" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mdlT"><button class="mclose" type="button" aria-label="סגירה">✕</button><div id="mdlB"></div></div></div>
+<script id="site-data" type="application/json">%%DATA%%</script>
+<script>%%JS%%</script>
+</body>
+</html>
